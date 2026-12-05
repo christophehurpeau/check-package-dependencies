@@ -9,6 +9,13 @@
       "matchPackageNames": ["semver"],
       "matchUpdateTypes": ["minor", "patch"],
       "enabled": false
+    },
+    {
+      "description": "eslint is an optional peer the consumer installs and picks itself: keep the widest peer range, raise it only for a needed feature or a breaking change (decided on 2026-12-05)",
+      "matchDepTypes": ["peerDependencies"],
+      "matchPackageNames": ["eslint"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "enabled": false
     }
   ]
 }
