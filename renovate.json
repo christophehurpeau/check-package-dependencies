@@ -9,6 +9,11 @@
       "matchPackageNames": ["semver"],
       "matchUpdateTypes": ["minor", "patch"],
       "enabled": false
+    },
+    {
+      "description": "type-fest 6 requires TypeScript 6 and exactOptionalPropertyTypes in consumers, and PackageJson is exposed in the published declarations: held, decided on 2026-12-05. Revisit in June 2027: remove this rule then and reconsider the major.",
+      "matchPackageNames": ["type-fest"],
+      "allowedVersions": "<6"
     }
   ]
 }
