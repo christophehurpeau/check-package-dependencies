@@ -69,9 +69,9 @@
   },
   "devDependencies": {
     "@eslint/core": "1.2.1",
-    "@pob/eslint-config": "68.6.0",
-    "@pob/rollup-esbuild": "11.5.1",
-    "@pob/root": "28.9.0",
+    "@pob/eslint-config": "68.7.0",
+    "@pob/rollup-esbuild": "11.6.0",
+    "@pob/root": "28.10.0",
     "@types/node": "24.10.4",
     "@types/semver": "7.8.0",
     "@types/semver-utils": "1.1.3",
