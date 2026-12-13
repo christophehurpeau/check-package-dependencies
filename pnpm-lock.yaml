@@ -31,8 +31,8 @@ importers:
         specifier: 68.7.0
         version: 68.7.0(@typescript/typescript6@6.0.2)(eslint@10.16.0)(typescript@7.0.2)
       '@pob/rollup-esbuild':
-        specifier: 12.2.0
-        version: 12.2.0(@typescript/typescript6@6.0.2)
+        specifier: 12.3.0
+        version: 12.3.0(@typescript/typescript6@6.0.2)
       '@pob/root':
         specifier: 29.0.0
         version: 29.0.0
@@ -648,8 +648,8 @@ packages:
       typescript:
         optional: true
 
-  '@pob/rollup-esbuild@12.2.0':
-    resolution: {integrity: sha512-UGWME+5lBqpS5hfmrLnJhiFC0a6F/dXwKJJq3C82Kzks9ki+IRXptGakpnBW4qeDTIap1dnOmWwS55MyFDTyqA==}
+  '@pob/rollup-esbuild@12.3.0':
+    resolution: {integrity: sha512-f2gcMx+vmqZtfI/FOnlbgi4qTTw9B81xkJLi7eoQIyXxnt5vAC77yN7uA+KkJEkmVhUoYVjMOjjYxPbhnxhf6A==}
     engines: {node: ^22.23.4 || ^24.22.1 || >=26.13.0}
     hasBin: true
     peerDependencies:
@@ -674,20 +674,20 @@ packages:
     engines: {node: ^24.22.1 || >=26.13.0}
     hasBin: true
 
-  '@rollup/plugin-node-resolve@16.0.3':
-    resolution: {integrity: sha512-lUYM3UBGuM93CnMPG1YocWu7X802BrNF3jW2zny5gQyLQgRFJhV1Sq0Zi74+dh/6NBx1DxFC4b4GXg9wUCG5Qg==}
+  '@rollup/plugin-node-resolve@16.1.0':
+    resolution: {integrity: sha512-5/xBzTRevUxt3oWxHfRHYwjBAy+vzGascjYEi0y0BfpBAKjMM2FWOf6GIvoLg5mMdtJqxgDUINAnoUv2goxxLA==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: ^2.78.0||^3.0.0||^4.0.0
+      rollup: ^2.78.0||^3.0.0||^4.0.0||^5.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
 
-  '@rollup/plugin-replace@6.0.3':
-    resolution: {integrity: sha512-J4RZarRvQAm5IF0/LwUUg+obsm+xZhYnbMXmXROyoSE1ATJe3oXSb9L5MMppdxP2ylNSjv6zFBwKYjcKMucVfA==}
+  '@rollup/plugin-replace@6.1.0':
+    resolution: {integrity: sha512-u9ZL8+PvVzmxNooC718/aVLgjfO6tNFvkeyN22WALuvhLZfjlhG98dd9adKpUkQ3mWkxzZT2g8irRwf2Mk9dhA==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
+      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -701,11 +701,11 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/pluginutils@5.3.0':
-    resolution: {integrity: sha512-5EdhGZtnu3V88ces7s53hhfK5KSASnJZv8Lulpc04cWO3REESroJXg73DFsOmgbU2BhwV0E20bu2IDZb3VKW4Q==}
+  '@rollup/pluginutils@5.6.1':
+    resolution: {integrity: sha512-UlITTvTz384lAedpWucinI8jncqZ8tTf4CqupMVwu5NAoLYkugx4qQuw6WhST2gYKjg5UKiklmg32imWF2bX8Q==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
-      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0
+      rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -2443,11 +2443,11 @@ snapshots:
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
-  '@pob/rollup-esbuild@12.2.0(@typescript/typescript6@6.0.2)':
+  '@pob/rollup-esbuild@12.3.0(@typescript/typescript6@6.0.2)':
     dependencies:
       '@pob/rollup': 8.11.0
-      '@rollup/plugin-node-resolve': 16.0.3(rollup@4.70.2)
-      '@rollup/plugin-replace': 6.0.3(rollup@4.70.2)
+      '@rollup/plugin-node-resolve': 16.1.0(rollup@4.70.2)
+      '@rollup/plugin-replace': 6.1.0(rollup@4.70.2)
       '@rollup/plugin-run': 3.2.0(rollup@4.70.2)
       esbuild: 0.28.2
       rollup: 4.70.2
@@ -2493,9 +2493,9 @@ snapshots:
       nightingale: 18.2.0
       semver: 7.8.6
 
-  '@rollup/plugin-node-resolve@16.0.3(rollup@4.70.2)':
+  '@rollup/plugin-node-resolve@16.1.0(rollup@4.70.2)':
     dependencies:
-      '@rollup/pluginutils': 5.3.0(rollup@4.70.2)
+      '@rollup/pluginutils': 5.6.1(rollup@4.70.2)
       '@types/resolve': 1.20.2
       deepmerge: 4.3.1
       is-module: 1.0.0
@@ -2503,9 +2503,9 @@ snapshots:
     optionalDependencies:
       rollup: 4.70.2
 
-  '@rollup/plugin-replace@6.0.3(rollup@4.70.2)':
+  '@rollup/plugin-replace@6.1.0(rollup@4.70.2)':
     dependencies:
-      '@rollup/pluginutils': 5.3.0(rollup@4.70.2)
+      '@rollup/pluginutils': 5.6.1(rollup@4.70.2)
       magic-string: 0.30.21
     optionalDependencies:
       rollup: 4.70.2
@@ -2516,7 +2516,7 @@ snapshots:
     optionalDependencies:
       rollup: 4.70.2
 
-  '@rollup/pluginutils@5.3.0(rollup@4.70.2)':
+  '@rollup/pluginutils@5.6.1(rollup@4.70.2)':
     dependencies:
       '@types/estree': 1.0.11
       estree-walker: 2.0.2
