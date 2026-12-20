@@ -37,7 +37,7 @@ importers:
         version: 7.32.0(supports-color@7.2.0)
       semver:
         specifier: ^7.8.5
-        version: 7.8.5
+        version: 7.8.6
 
 packages:
 
@@ -585,8 +585,8 @@ packages:
     deprecated: Rimraf versions prior to v4 are no longer supported
     hasBin: true
 
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -904,12 +904,12 @@ snapshots:
   eslint-compat-utils@0.5.1(eslint@10.16.0(supports-color@7.2.0)):
     dependencies:
       eslint: 10.16.0(supports-color@7.2.0)
-      semver: 7.8.5
+      semver: 7.8.6
 
   eslint-compat-utils@0.5.1(eslint@7.32.0(supports-color@7.2.0)):
     dependencies:
       eslint: 7.32.0(supports-color@7.2.0)
-      semver: 7.8.5
+      semver: 7.8.6
 
   eslint-plugin-es-x@7.8.0(eslint@10.16.0(supports-color@7.2.0)):
     dependencies:
@@ -1020,7 +1020,7 @@ snapshots:
       optionator: 0.9.4
       progress: 2.0.3
       regexpp: 3.2.0
-      semver: 7.8.5
+      semver: 7.8.6
       strip-ansi: 6.0.1
       strip-json-comments: 3.1.1
       table: 6.9.0
@@ -1259,7 +1259,7 @@ snapshots:
     dependencies:
       glob: 7.2.3
 
-  semver@7.8.5: {}
+  semver@7.8.6: {}
 
   shebang-command@2.0.0:
     dependencies:

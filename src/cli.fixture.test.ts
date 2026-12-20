@@ -54,12 +54,12 @@ describe("cli", () => {
     assert.deepEqual(messagesByPackage(results), {
       "package.json": [],
       "packages/a/package.json": [
-        'check-package-dependencies/require-pinned-versions: dependencies > semver: Unexpected range value: expecting "^7.0.0" to be exact "7.8.5"',
+        'check-package-dependencies/require-pinned-versions: dependencies > semver: Unexpected range value: expecting "^7.0.0" to be exact "7.8.6"',
       ],
       // the duplicate is reported on the package to raise, in the file "--fix" can change
       "packages/b/package.json": [
         'check-package-dependencies/consistent-workspace-dependencies: dependencies > semver: Invalid duplicate dependency: "^6.0.0" should satisfies "^7.0.0" from fixture-workspace-a in dependencies',
-        'check-package-dependencies/require-pinned-versions: dependencies > semver: Unexpected range value: expecting "^6.0.0" to be exact "6.3.1"',
+        'check-package-dependencies/require-pinned-versions: dependencies > semver: Unexpected range value: expecting "^6.0.0" to be exact "6.3.2"',
       ],
     });
     assert.equal(process.exitCode, 1);
