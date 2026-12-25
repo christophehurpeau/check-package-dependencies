@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [14.0.0](https://github.com/christophehurpeau/check-package-dependencies/compare/v13.3.0...v14.0.0) (2026-12-25)
+
+### ⚠ BREAKING CHANGES
+
+* stop reporting the legacy isLibrary setting ([#957](https://github.com/christophehurpeau/check-package-dependencies/issues/957))
+* **deps:** update @pob/root to 30.0.0 ([#955](https://github.com/christophehurpeau/check-package-dependencies/issues/955))
+
+### Features
+
+* **deps:** update dependency eslint to v10.16.0 ([#928](https://github.com/christophehurpeau/check-package-dependencies/issues/928))
+* stop reporting the legacy isLibrary setting ([#957](https://github.com/christophehurpeau/check-package-dependencies/issues/957))
+
+### Bug Fixes
+
+* **deps:** refresh parse5 ([#954](https://github.com/christophehurpeau/check-package-dependencies/issues/954))
+* **deps:** update cross-spawn and minimatch ([#933](https://github.com/christophehurpeau/check-package-dependencies/issues/933))
+* **fixtures:** refresh semver in fixture lockfiles ([#949](https://github.com/christophehurpeau/check-package-dependencies/issues/949))
+* **fixtures:** update cross-spawn in test fixture lockfiles ([#934](https://github.com/christophehurpeau/check-package-dependencies/issues/934))
+* **fixtures:** update minimatch in test fixture lockfiles ([#931](https://github.com/christophehurpeau/check-package-dependencies/issues/931))
+
+### Miscellaneous Chores
+
+* **deps:** update @pob/root to 30.0.0 ([#955](https://github.com/christophehurpeau/check-package-dependencies/issues/955))
+
 ## [13.3.0](https://github.com/christophehurpeau/check-package-dependencies/compare/v13.2.0...v13.3.0) (2026-11-06)
 
 ### Features
