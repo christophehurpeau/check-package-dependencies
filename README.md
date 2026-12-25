@@ -215,6 +215,11 @@ export default [
 ];
 ```
 
+#### Migrating from v13
+
+- The `isLibrary` setting, renamed to `library` in v12, is no longer reported: it is
+  silently ignored. Rename it to `library` before upgrading.
+
 #### Migrating from v12
 
 - The programmatic API is removed: `createCheckPackage`,
@@ -232,7 +237,8 @@ export default [
     protocol instead;
   - `allowRangeVersionsInDependencies` has no equivalent: use the `library` setting.
 - The `isLibrary` option no longer throws, as there is no option left to pass — only the
-  `isLibrary` **setting** of the plugin is still reported as renamed to `library`.
+  `isLibrary` **setting** of the plugin is still reported as renamed to `library`, up to
+  v13.
 
 #### Migrating from v11
 
@@ -245,7 +251,7 @@ export default [
 - The two `min-range-*` rules are part of `recommended`, and now report whether or not
   the package is a library — they were previously only run for a library.
 - The `isLibrary` setting is renamed to `library`, as it accepts more than a boolean.
-  Using the old name is reported as a lint error once per `package.json`.
+  Using the old name is reported as a lint error once per `package.json`, up to v13.
 - `library` defaults to `"auto"` instead of `false`. A published, non-private package is
   therefore checked as a library now: ranges become allowed in its `dependencies`, and a peer dependency of a
   `dependencies` entry must be satisfied by its `dependencies` or `peerDependencies`

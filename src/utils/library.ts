@@ -6,11 +6,6 @@ import type { ParsedPackageJson } from "./packageTypes.ts";
  */
 export type LibrarySetting = string[] | boolean | "auto";
 
-const renamedFromIsLibrary =
-  'was renamed to "library", which also accepts "auto" (the default) and a list of package name patterns such as ["@scope/*", "!@scope/app-*"]';
-
-export const legacyIsLibrarySettingMessage = `The "isLibrary" setting ${renamedFromIsLibrary}`;
-
 /**
  * Guesses whether a package is a library, ie published and consumed by other
  * packages: a workspace root or a private package is not, anything else is.

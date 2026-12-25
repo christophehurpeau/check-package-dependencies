@@ -84,7 +84,6 @@ Whether a package is published and consumed by other packages, which changes wha
 - `LibrarySetting` is `boolean | "auto" | string[]`, the array being package name patterns (`*` wildcard, `!` exclusion, last match wins).
 - `detectIsLibrary(pkg)` implements `"auto"`, the default: a workspace root or a `private` package is not a library, anything else is.
 - `resolveIsLibrary(setting, pkg)` resolves it **for a given package**, which is what lets a single config classify every package of a workspace.
-- `legacyIsLibrarySettingMessage` is reported once per `package.json` by `createPackageRule` when the pre-v12 `isLibrary` **setting** is used (deduplicated with a `WeakSet` on the ast node, so enabling ten rules does not repeat it ten times).
 
 Rules receive the resolved boolean as `isLibrary`, resolved for the linted `package.json`. Only `require-pinned-versions` branches on it today, skipping the `dependencies` field for a library; the two `min-range-*` rules deliberately do not, a range whose minimum does not satisfy the development version being wrong either way.
 
@@ -98,7 +97,7 @@ In documentation, comments and messages, say "a library" and "a package that is 
 
 `"off" | "warn" | "error"`, named after eslint's own severities, default `"warn"`, held in `src/utils/potentialDirectories.ts`. It only drives the diagnostic `createPackageRule` emits when a `workspaces` glob matches a directory holding no `package.json` — never the messages `onlyWarnsFor` downgrades. The directory is skipped either way. `"warn"` keeps the `console.warn`, `"error"` goes through `context.report` on the linted `package.json`, so it reaches the formatter and the exit code, attributed to whichever rule loaded the workspace members (`consistent-workspace-dependencies` today).
 
-eslint does not validate `settings`, so an unknown value is reported as a lint error once per `package.json` (same `WeakSet` dedup as `legacyIsLibrarySettingMessage`) and falls back to `"warn"` — otherwise a typo would silently keep the logs.
+eslint does not validate `settings`, so an unknown value is reported as a lint error once per `package.json` (deduplicated with a `WeakSet` on the ast node, so enabling ten rules does not repeat it ten times) and falls back to `"warn"` — otherwise a typo would silently keep the logs.
 
 The cli exposes it as `--potential-directories <level>`, validated in `parseCliArgs` and passed as an extra `settings` config entry appended to `overrideConfig`. Since the members are loaded per linted `package.json`, a monorepo repeats the message once per package it lints, which is what `"off"` is for.
 

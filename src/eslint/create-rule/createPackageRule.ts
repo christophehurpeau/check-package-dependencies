@@ -9,10 +9,7 @@ import type {
 import { commentSchema } from "../../utils/comments.ts";
 import type { GetDependencyPackageJson } from "../../utils/createGetDependencyPackageJson.ts";
 import type { LibrarySetting } from "../../utils/library.ts";
-import {
-  legacyIsLibrarySettingMessage,
-  resolveIsLibrary,
-} from "../../utils/library.ts";
+import { resolveIsLibrary } from "../../utils/library.ts";
 import { getEntries } from "../../utils/object.ts";
 import type {
   DependencyValue,
@@ -75,9 +72,6 @@ interface CheckPackageDependenciesSettings {
    */
   potentialDirectories?: PotentialDirectoriesSetting;
 }
-
-/** the package.json ast nodes the legacy "isLibrary" setting was already reported for */
-const legacySettingReportedFor = new WeakSet<object>();
 
 /** the package.json ast nodes an invalid "potentialDirectories" setting was already reported for */
 const invalidPotentialDirectoriesSettingReportedFor = new WeakSet<object>();
@@ -412,23 +406,6 @@ export function createPackageRule<
             if (!context.filename.endsWith("/package.json")) {
               context.report({
                 message: "This rule is only applicable to package.json files",
-                loc: {
-                  start: { line: 1, column: 1 },
-                  end: { line: 1, column: 1 },
-                },
-              });
-            }
-
-            // reported by the first rule visiting this package.json, so the renamed
-            // setting is not silently ignored without repeating the message for
-            // every enabled rule
-            if (
-              "isLibrary" in settings &&
-              !legacySettingReportedFor.has(node as object)
-            ) {
-              legacySettingReportedFor.add(node as object);
-              context.report({
-                message: legacyIsLibrarySettingMessage,
                 loc: {
                   start: { line: 1, column: 1 },
                   end: { line: 1, column: 1 },
