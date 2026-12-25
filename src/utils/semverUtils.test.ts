@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  changeOperator,
+  getFirstComparatorOperator,
   getRealVersion,
   isDistTag,
   isSemverRange,
@@ -10,9 +10,25 @@ import {
   specsIntersect,
 } from "./semverUtils.ts";
 
-describe("changeOperator", () => {
-  it("should change the operator", () => {
-    assert.equal(changeOperator("^1.0.1-beta", "~"), "~1.0.1-beta");
+describe("getFirstComparatorOperator", () => {
+  it("should return the operator as written", () => {
+    assert.equal(getFirstComparatorOperator("^1.2"), "^");
+    assert.equal(getFirstComparatorOperator("~>1.0.0"), "~>");
+    assert.equal(getFirstComparatorOperator(">= 1.0.0 <2.0.0"), ">=");
+    assert.equal(getFirstComparatorOperator("=v1.0.0"), "=");
+    assert.equal(getFirstComparatorOperator("  ~1.0.0-rc.1+build"), "~");
+  });
+
+  it("should return an empty string when the first comparator has none", () => {
+    assert.equal(getFirstComparatorOperator("1.0.0"), "");
+    assert.equal(getFirstComparatorOperator("v1.x"), "");
+    assert.equal(getFirstComparatorOperator("~x"), "");
+    assert.equal(getFirstComparatorOperator("*"), "");
+  });
+
+  it("should return a separator met before any comparator", () => {
+    assert.equal(getFirstComparatorOperator("x - 1"), "-");
+    assert.equal(getFirstComparatorOperator("||x"), "||");
   });
 });
 

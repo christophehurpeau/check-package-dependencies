@@ -1,57 +1,16 @@
 import semver from "semver";
-import type { SemVer } from "semver-utils";
-import semverUtils from "semver-utils";
 
-export const parse = semverUtils.parse;
-export const parseRange = semverUtils.parseRange;
+const firstComparatorOperatorRegExp = /(\|\||-)|((?:~?[<>]?|\^?)=?)\s*v?\d/;
 
-// semverUtils.stringify does not support the operator
-function stringify(semver: SemVer): string {
-  let str = "";
-  if (semver.operator) {
-    str += semver.operator;
-  }
-  str += semver.major || "0";
-  str += ".";
-  str += semver.minor || "0";
-  str += ".";
-  str += semver.patch || "0";
-  if (semver.release) {
-    str += `-${semver.release}`;
-  }
-  if (semver.build) {
-    str += `+${semver.build}`;
-  }
-  return str;
-}
-
-export function getOperator(range: string): string | null {
-  const parsedRange = parseRange(range);
-  if (parsedRange.length !== 1) return null;
-  return parsedRange[0]?.operator || "";
-}
-
-export function changeOperator(
-  range: string,
-  operator: string | null,
-): string | null {
-  if (operator === null) return range;
-  const parsedRange = parseRange(range);
-  if (parsedRange.length !== 1) return null;
-  const parsed = parsedRange[0];
-  if (!parsed) return null;
-  parsed.operator = operator === "" ? undefined : operator;
-  return stringify(parsed);
-}
-
-export function isExactParsedRange(
-  parsedRange: ReturnType<typeof semverUtils.parseRange>,
-): boolean {
-  return parsedRange.length === 1 && parsedRange[0]?.operator === undefined;
-}
-
-export function isExactRange(range: string): boolean {
-  return isExactParsedRange(parseRange(range));
+/**
+ * The operator of the first comparator of a range as written (`^`, `~`, `>=`...), or ""
+ * when it has none. `semver` normalizes ranges (`^1.2.3` to `>=1.2.3 <2.0.0-0`), losing
+ * it. A comparator needs a numeric major: `~x` has no operator. A `-` or `||` met before
+ * any comparator is returned as the operator (`x - 1` gives `-`).
+ */
+export function getFirstComparatorOperator(range: string): string {
+  const match = firstComparatorOperatorRegExp.exec(range);
+  return match?.[2] || match?.[1] || "";
 }
 
 export interface NpmAlias {

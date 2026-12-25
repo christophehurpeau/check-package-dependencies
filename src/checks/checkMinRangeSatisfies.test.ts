@@ -203,4 +203,57 @@ describe("checkDependencyMinRangeSatisfies", () => {
       });
     }
   });
+
+  describe("fix keeps the operator of the first comparator of the dependency range", () => {
+    const testCases: [range: string, fixTo: string][] = [
+      ["^1.2", "^2.0.0"],
+      ["^1", "^2.0.0"],
+      ["~1.2.3", "~2.0.0"],
+      ["~>1.0.0", "~>2.0.0"],
+      [">= 1.0.0", ">=2.0.0"],
+      ["< 2.0.0", "<2.0.0"],
+      ["<=1.0.0", "<=2.0.0"],
+      [">1.0.0", ">2.0.0"],
+      ["=1.0.0", "=2.0.0"],
+      ["=1", "=2.0.0"],
+      ["v1.0.0", "2.0.0"],
+      ["^v1.0.0", "^2.0.0"],
+      ["=v1.0.0", "=2.0.0"],
+      ["  ^1.0.0  ", "^2.0.0"],
+      ["^1.0.0-beta.1", "^2.0.0"],
+      ["^1.0.0+build.1", "^2.0.0"],
+      ["~1.0.0-rc.1+build", "~2.0.0"],
+      ["1", "2.0.0"],
+      ["1.2", "2.0.0"],
+      ["1.x", "2.0.0"],
+      ["1.2.x", "2.0.0"],
+      ["^1.x", "^2.0.0"],
+      ["~1.*", "~2.0.0"],
+      ["x", "2.0.0"],
+      ["~x", "2.0.0"],
+      [">=1.0.0 <2.0.0", ">=2.0.0"],
+      ["^1.0.0 || ^2.0.0", "^2.0.0"],
+      ["1.0.0 - 1.0.5", "2.0.0"],
+    ];
+
+    for (const [range, fixTo] of testCases) {
+      it(`should fix "${range}" to "${fixTo}"`, () => {
+        checkDependencies(mockReportError, {
+          dependencies: { test1: range },
+          devDependencies: { test1: "2.0.0" },
+        });
+        assertSingleMessage(messages, {
+          errorMessage: `Invalid "${range}" in "dependencies"`,
+          errorDetails: `"${range}" should satisfies "2.0.0" from "devDependencies"`,
+          dependency: {
+            name: "test1",
+            fieldName: "dependencies",
+            value: range,
+          },
+          errorTarget: "dependencyValue",
+          fixTo,
+        });
+      });
+    }
+  });
 });
