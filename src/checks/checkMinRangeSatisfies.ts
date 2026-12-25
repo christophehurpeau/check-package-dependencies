@@ -1,12 +1,15 @@
 import semver from "semver";
-import semverUtils from "semver-utils";
 import type { ReportError } from "../reporting/ReportError.ts";
 import type {
   DependencyTypes,
   DependencyValue,
   ParsedPackageJson,
 } from "../utils/packageTypes.ts";
-import { getRealVersion, isSemverRange } from "../utils/semverUtils.ts";
+import {
+  getFirstComparatorOperator,
+  getRealVersion,
+  isSemverRange,
+} from "../utils/semverUtils.ts";
 
 export function checkDependencyMinRangeSatisfies(
   reportError: ReportError,
@@ -36,14 +39,13 @@ export function checkDependencyMinRangeSatisfies(
       includePrerelease: true,
     })
   ) {
-    const depRange1Parsed = semverUtils.parseRange(range1);
     reportError({
       errorMessage: `Invalid "${dependencyValue.value}" in "${dependencyValue.fieldName}"`,
       errorDetails: `"${dependencyValue.value}" should satisfies "${depRange2.value}" from "${dependencyType2}"`,
       dependency: dependencyValue,
       errorTarget: "dependencyValue",
       fixTo:
-        (depRange1Parsed[0]?.operator || "") +
+        getFirstComparatorOperator(range1) +
         (semver.minVersion(range2)?.version || range2),
     });
   }
