@@ -12,6 +12,8 @@
   <a href="https://npmjs.org/package/check-package-dependencies"><img src="https://img.shields.io/node/v/check-package-dependencies.svg?style=flat-square" alt="node version"></a>
   <a href="https://npmjs.org/package/check-package-dependencies"><img src="https://img.shields.io/npm/types/check-package-dependencies.svg?style=flat-square" alt="types"></a>
   <a href="https://codecov.io/gh/christophehurpeau/check-package-dependencies"><img src="https://img.shields.io/codecov/c/github/christophehurpeau/check-package-dependencies/main.svg?style=flat-square"></a>
+  <a href="https://github.com/christophehurpeau/check-package-dependencies/actions/workflows/reviewtools.yml"><img src="https://reviewtools.chapplications.com/api/badges/github/christophehurpeau/check-package-dependencies/coverage.svg?project=check-package-dependencies" alt="coverage"></a>
+  <a href="https://github.com/christophehurpeau/check-package-dependencies/actions/workflows/reviewtools.yml"><img src="https://reviewtools.chapplications.com/api/badges/github/christophehurpeau/check-package-dependencies/size.svg?project=check-package-dependencies" alt="bundle size"></a>
 </p>
 
 ### Support
