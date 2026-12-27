@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import {
   assertNoMessages,
+  assertSeveralMessages,
   assertSingleMessage,
   createMockReportError,
 } from "../reporting/ReportError.testUtils.ts";
@@ -39,6 +40,7 @@ describe("checkSatisfiesVersion", () => {
     check("link:../test", "^1.0.0");
     assertSingleMessage(messages, {
       errorMessage: "Invalid",
+      errorTarget: "dependencyValue",
       errorDetails: '"link:../test" should satisfies "^1.0.0"',
       onlyWarns: undefined,
       dependency: {
@@ -53,6 +55,7 @@ describe("checkSatisfiesVersion", () => {
     check("1.0.0", "^2.0.0");
     assertSingleMessage(messages, {
       errorMessage: "Invalid",
+      errorTarget: "dependencyValue",
       errorDetails: '"1.0.0" should satisfies "^2.0.0"',
       dependency: {
         name: "test",
@@ -61,6 +64,25 @@ describe("checkSatisfiesVersion", () => {
       },
       onlyWarns: undefined,
     });
+  });
+
+  it("should suggest the expected version when the range is an exact version", () => {
+    check("1.0.0", "2.0.0");
+    const dependency = {
+      name: "test",
+      fieldName: "devDependencies",
+      value: "1.0.0",
+    } as const;
+    assertSeveralMessages(messages, [
+      {
+        errorMessage: "Invalid",
+        errorTarget: "dependencyValue",
+        errorDetails: '"1.0.0" should satisfies "2.0.0"',
+        dependency,
+        onlyWarns: undefined,
+        suggestions: [[dependency, "2.0.0", "Use version 2.0.0"]],
+      },
+    ]);
   });
 });
 
@@ -132,6 +154,7 @@ describe("commented ranges", () => {
     });
     assertSingleMessage(messages, {
       errorMessage: "Invalid",
+      errorTarget: "dependencyValue",
       errorDetails: '"1.0.0" should satisfies "^2.0.0"',
       dependency: {
         name: "test",

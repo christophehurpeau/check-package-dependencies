@@ -34,5 +34,45 @@ tester.run("satisfies-versions", satisfiesVersionsRule["satisfies-versions"]!, {
         },
       ],
     },
+    {
+      code: `${JSON.stringify(
+        { name: "test", dependencies: { foo: "1.0.0" } },
+        null,
+        2,
+      )}\n`,
+      filename: "/tmp/package.json",
+      options: [{ dependencies: { foo: "2.0.0" } }],
+      errors: [
+        {
+          message:
+            'dependencies > foo: Invalid: "1.0.0" should satisfies "2.0.0"',
+          suggestions: [
+            {
+              desc: "Use version 2.0.0",
+              output: `${JSON.stringify(
+                { name: "test", dependencies: { foo: "2.0.0" } },
+                null,
+                2,
+              )}\n`,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      code: `${JSON.stringify(
+        { name: "test", dependencies: { foo: "1.0.0" } },
+        null,
+        2,
+      )}\n`,
+      filename: "/tmp/package.json",
+      options: [{ dependencies: { foo: "^2.0.0" } }],
+      errors: [
+        {
+          message:
+            'dependencies > foo: Invalid: "1.0.0" should satisfies "^2.0.0"',
+        },
+      ],
+    },
   ],
 });

@@ -58,7 +58,7 @@ describe("satisfies-versions-from-dependencies", () => {
         ruleId:
           "check-package-dependencies-test/satisfies-versions-from-dependencies",
         severity: 2,
-        column: 5,
+        column: 27,
         endColumn: 35,
         endLine: 6,
         line: 6,

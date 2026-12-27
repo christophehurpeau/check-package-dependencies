@@ -44,7 +44,7 @@ describe("satisfies-versions-from-dev-dependencies-of-dependency", () => {
           message:
             'dependencies > some-lib: Invalid: "^0.5.0" should satisfies "^0.4.0"',
           line: 5,
-          column: 5,
+          column: 17,
           endLine: 5,
           endColumn: 25,
         },
