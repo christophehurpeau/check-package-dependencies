@@ -84,7 +84,7 @@ describe("checkMissingSatisfiesVersionsFromDependency", () => {
 
   it("should throw when the dependency does not declare the configured dependency", () => {
     assert.throws(
-      () =>
+      () => {
         checkMissingSatisfiesVersionsFromDependency(
           mockReportError,
           parsePkgValue({ name: "test" }),
@@ -95,7 +95,8 @@ describe("checkMissingSatisfiesVersionsFromDependency", () => {
               name: "test-dep",
             }),
           },
-        ),
+        );
+      },
       { message: 'Dependency "test-dep" has no "test1" in "dependencies"' },
     );
   });
@@ -148,6 +149,7 @@ describe("checkDependencySatisfiesVersionFromDependency", () => {
 
     assertSingleMessage(messages, {
       errorMessage: "Invalid",
+      errorTarget: "dependencyValue",
       errorDetails: '"1.0.0" should satisfies "^2.0.0"',
       dependency: {
         name: "test1",

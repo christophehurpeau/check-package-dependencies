@@ -46,6 +46,7 @@ export function checkSatisfiesVersion(
 
     reportError({
       errorMessage: "Invalid",
+      errorTarget: "dependencyValue",
       errorDetails: `"${dependencyValue.value}" should satisfies "${range}"`,
       dependency: dependencyValue,
       ...warnDetails(onlyWarnsForCheck, dependencyValue.name),
