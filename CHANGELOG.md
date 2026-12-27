@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [14.0.1](https://github.com/christophehurpeau/check-package-dependencies/compare/v14.0.0...v14.0.1) (2026-12-27)
+
+### Bug Fixes
+
+* report satisfies-versions suggestions to eslint ([#963](https://github.com/christophehurpeau/check-package-dependencies/issues/963))
+
 ## [14.0.0](https://github.com/christophehurpeau/check-package-dependencies/compare/v13.3.0...v14.0.0) (2026-12-25)
 
 ### ⚠ BREAKING CHANGES
