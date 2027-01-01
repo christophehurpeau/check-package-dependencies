@@ -23,7 +23,6 @@
   ],
   "type": "module",
   "sideEffects": false,
-  "types": "./dist/definitions/index.d.ts",
   "exports": {
     "./package.json": "./package.json",
     "./eslint-plugin": {
@@ -71,12 +70,12 @@
     "@eslint/core": "1.2.1",
     "@pob/eslint-config": "69.3.0",
     "@pob/rollup-esbuild": "13.1.0",
-    "@pob/root": "31.4.0",
+    "@pob/root": "31.5.0",
     "@reviewtools/cli": "0.4.1",
     "@types/node": "24.10.4",
     "@types/semver": "7.8.0",
     "eslint": "10.17.0",
-    "pnpm-dedup": "4.0.0",
+    "pnpm-dedup": "4.0.1",
     "tsrs": "7.1.0",
     "type-fest": "5.10.0",
     "typescript": "npm:@typescript/typescript6@6.0.2"
@@ -97,7 +96,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^12.0.0",
+      "version": "^12.21.0",
       "onFail": "ignore"
     }
   },
